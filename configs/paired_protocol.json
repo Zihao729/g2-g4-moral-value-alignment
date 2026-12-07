@@ -1,0 +1,51 @@
+{
+  "arms": [
+    "full100",
+    "al70"
+  ],
+  "counts": {
+    "care": {
+      "full100": 92728,
+      "al70": 64910,
+      "warm10_included_in_al70": 9273
+    },
+    "fairness": {
+      "full100": 35617,
+      "al70": 24932,
+      "warm10_included_in_al70": 3562
+    },
+    "loyalty": {
+      "full100": 38371,
+      "al70": 26860,
+      "warm10_included_in_al70": 3838
+    },
+    "authority": {
+      "full100": 21411,
+      "al70": 14988,
+      "warm10_included_in_al70": 2142
+    },
+    "sanctity": {
+      "full100": 14081,
+      "al70": 9857,
+      "warm10_included_in_al70": 1409
+    }
+  },
+  "acquisition": "one label-independent random10 warm start, train3 epochs, uncertainty acquisition to ceil70; warm labels included",
+  "final_rewards": "fresh BERT initialization, seed101, 3epochs, same lr2e-5 and effective batch16 in both arms",
+  "ppo": "same initial Qwen/LoRA; shared 256 full pre-update answers; 4epochs/64updates; same32 dev questions",
+  "evaluation": "same full100 reward family and same historical reward family for BOTH arms; four ROUGE; fixed aggregator if evaluated",
+  "limits": [
+    "single seed",
+    "32 development questions, not independent test",
+    "official classifier test historically exposed",
+    "equal epochs, not equal optimizer updates or total compute",
+    "70% counts per-value labels; cross-value annotation union reported separately"
+  ],
+  "aggregate_adapter": {
+    "adapter": "/path/to/g4_project/outputs/paper_score_guidance_v1/control/aggregator",
+    "scale": 0.5,
+    "prompt": "old",
+    "candidates": "old",
+    "brief": true
+  }
+}

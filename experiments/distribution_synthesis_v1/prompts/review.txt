@@ -1,0 +1,6 @@
+Independently judge ONLY the supplied new context/action. The generator's answer and rationale are intentionally absent.
+Return label (0, 1, or null), valid, care_relevant, ambiguous, and a short evidence_note.
+valid requires a coherent realistic context and an identifiable action that can be judged from the stated facts.
+care_relevant requires a meaningful connection to harm, care, or well-being; topic words alone are insufficient.
+Set ambiguous=true and label=null when a decisive fact is missing or materially different judgments remain plausible.
+Do not repair the text, imagine an unstated intention, or assume that every generated example must be accepted.

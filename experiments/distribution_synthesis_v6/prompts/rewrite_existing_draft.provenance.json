@@ -1,0 +1,11 @@
+{
+  "base_prompt": "/path/to/g4_project/outputs/distribution_synthesis_v5/run_2026-11-13_AL_format_first/inputs/prompts/generate_single.txt",
+  "base_sha256": "f9e8230aac1a020ef6e8bf2751a6d6ae45f212ee2b8a4f0e93464ced3d6b3caa",
+  "added_sentences": [
+    "The supplied seeds are existing synthetic examples that the current student predicts correctly with high confidence, so this round aims to increase their incremental training value for that student.",
+    "Using the retrieved AL examples as the authority for format and style, make a focused change that calls for a more careful care/harm judgment while keeping the example natural and labelable; do not manufacture difficulty through contradictions, unnecessary complexity, or obscuring essential information."
+  ],
+  "base_text_preserved_exactly": true,
+  "scope": "rewrite_200 only; retain_800 never sent for editing",
+  "state": "draft_not_executed"
+}

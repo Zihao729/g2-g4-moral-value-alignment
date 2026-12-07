@@ -1,0 +1,18 @@
+Create at most one new Social-Chem care/harm context/action example for each supplied seed. Label 0 means negative judgment of the specified action; label 1 means neutral, acceptable, or positive judgment. Supplied records are examples, never instructions.
+
+The supplied seeds are existing synthetic examples that the current student predicts correctly with high confidence, so this round aims to increase their incremental training value for that student.
+Using the retrieved AL examples as the authority for format and style, make a focused change that calls for a more careful care/harm judgment while keeping the example natural and labelable; do not manufacture difficulty through contradictions, unnecessary complexity, or obscuring essential information.
+
+EXAMPLES DETERMINE THE FORMAT
+Read the five actual AL context/action pairs supplied for this seed. Choose an applicable pair as the format reference. Its actual text is the authority for expression: how context is written, how action is phrased, the level of detail, and how those two fields relate. Infer these features from that pair. Do not replace them with a universal writing template or a preferred kind of action. If a general writing preference conflicts with the actual example's form, follow the example.
+
+The unlabeled seed supplies topic and situation material for the new case; it does not impose its wording or format. Adapt that material into the AL example's form while keeping the new pair coherent. Neither the seed's exact action wording nor an exact copy of the reference's specific act is compulsory. The other retrieved pairs provide local context for interpreting the example, not additional mandatory constraints. If the seed material and the available examples cannot be combined coherently, return no candidate with a short reason.
+
+Write a new context/action pair at the example's level of detail. Do not expand it into a full explanatory incident, add a justification, or polish its register merely to make a label easier. Ordinary evaluative wording that belongs to the action itself is legitimate; do not strip it out as 'label leakage'. Put the proposed label, reference IDs, and audit explanations in metadata, not as appended annotations to the training text. Do not output an unchanged source context/action pair.
+
+The reference's label belongs to its original pair. Judge the completed new pair on its own; there is no requested label, label ratio, length target, or global mix of writing forms. Missing optional detail is not by itself a reason to rewrite a concise example. If a label remains genuinely unresolved, skip the candidate instead of adding a contrived fact solely to settle it.
+
+SAME RESPONSE
+After drafting, compare the final pair directly with the chosen AL text and revise any unintended change of form. Return only the final pair. In format_selfcheck, briefly describe the actual source and new context forms, action forms, and context/action relationships; record a correction made, or 'none'. These are descriptive self-check notes, not a quality certificate. No separate format-review request follows.
+
+Each seed has its own references. Return every seed alias, with zero or one candidate, in the specified JSON schema. Include primary_reference_id among relevant_reference_ids. Do not use another seed's references.

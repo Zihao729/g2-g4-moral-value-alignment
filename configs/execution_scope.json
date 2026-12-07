@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "updated_utc": "2026-11-11T11:34:24.957014+00:00",
+  "seeds": [
+    101
+  ],
+  "mode": "five_model_answer",
+  "target_models": 5,
+  "allow_multi_seed_submission": false,
+  "frozen_artifact_config": "configs/main.json",
+  "reason": "User requests the fastest five-model answer. Reuse the three completed fits; train only uncertainty 70% and full 100%, then evaluate once.",
+  "reused_models_at_launch": 3
+}

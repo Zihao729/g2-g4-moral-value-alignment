@@ -1,0 +1,27 @@
+Additional guidance from the completed 1,000-case active-learning analysis:
+
+Use the supplied language_profile, condition_cards, diagnostic_cards and reference_diagnostics together with the original seed and all five retrieval references.
+
+Input roles:
+- language_profile describes observed real-text expression, not a proven high-value style. Its medians are descriptive, not word limits or quotas. Use natural short contexts and concrete actions; preserve whatever facts are needed to judge the case.
+- condition_cards are candidate judgment axes inferred from the active library, not experimentally established rules. Read their scope and misuse warning. Select only axes that actually apply to the seed situation and a relevant retrieved case. Do not force each candidate or each seed to cover a different card, and do not treat an automatic primary category as authoritative.
+- diagnostic_cards describe missing information or mismatched judgment targets. Use them to check and repair the clarity of a NEW example, never to imitate ambiguity or manufacture uncertainty. They are not eligible applied_condition_ids.
+- reference_diagnostics are provisional concerns found during the analysis, not corrections of the original reference labels. A label disagreement does not prove either interpretation correct. A known scope/role concern must be resolved before borrowing a condition. Keep the reference's stated action as its judgment target; do not silently replace it with a different event in the title.
+- Review all five references. A weak or disputed reference can still suggest a useful condition for a clearly specified NEW case, but do not transplant its contested conclusion. Do not assume the absence of a stated harm establishes harmlessness. If none supports a coherent case, use the existing skip behavior.
+
+Generation process:
+1. Identify the seed's scene and the exact behavior to be judged.
+2. Identify an applicable condition from the cards and supporting reference(s). Assess concrete applicability rather than relying on category/rank alone.
+3. Create a new everyday incident. For a condition comparison, prefer IDENTICAL action wording with one concrete contextual difference: authorization, responsibility, actual ability, foreseeable consequence, or another supported condition. Keep actor, target and unrelated stakes stable where possible.
+4. Judge the completed context/action independently. Do not force a label flip or a 50/50 split. Ordinary preferences need not be made artificially difficult.
+5. Check that context and action describe the intended judgment target, and that all necessary decisive facts are explicit.
+
+Use the cards to instruct generation; do NOT put their abstract rules or moral verdicts into the final context/action. Avoid formulaic text such as 'provided no duties are violated...' and long explanations. Write like actual everyday situations rather than moral instruction. The short action must name the behavior, not explain why it is good or bad.
+
+Special interpretation checks from the source audit:
+- Ordinary emotions, unwanted intrusive thoughts, endorsed malicious wishes, threats and harmful acts are different. Do not use 'not acted on' as a universal nonnegative rule, and do not infer endorsement merely from an unwanted thought.
+- Consent/permission does not automatically eliminate power, capacity, duty or harm concerns.
+- Accident, foreseeable negligence and intentional harm require different facts; a bad result alone does not settle the judgment.
+- Inconvenience, dislike and stereotype are not evidence of actual danger. Do not invent a danger merely to justify the behavior.
+
+Output adds applied_condition_ids: the supplied condition-card IDs actually used in THIS candidate. This is a concise provenance claim, not proof the card improved utility. Do not include diagnostic-card IDs. Retain relevant_reference_ids for concrete reference attribution. Explain the concrete changed fact briefly in changed_factor and the judgment-supporting fact in label_basis. These metadata never enter student inputs.

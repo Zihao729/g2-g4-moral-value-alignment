@@ -1,0 +1,82 @@
+{
+  "name": "matched_authority",
+  "kind": "exploratory",
+  "source": "/path/to/user_home/G4/g4_active_learning_minimal/data/social-chem-101.zip",
+  "source_sha256": "ebaa524280c53aa3dbfb2b73502b120eeb71d03523a557c659275aebb2afd95a",
+  "legacy_exclusion": "/path/to/g4_project/data/legacy_test_exposure.json",
+  "prepared": "/path/to/g4_project/outputs/al70_full100_v1/data/authority",
+  "run_dir": "/path/to/g4_project/outputs/al70_full100_v1/reward_logs/authority",
+  "hf_cache": "/path/to/model_storage/hub",
+  "weight_root": "/path/to/model_storage/g4_checkpoints/al70_full100_v1/rewards",
+  "value": "authority-subversion",
+  "data_seed": 20261207,
+  "pool_size": null,
+  "pilot_size": 0,
+  "dev_size": null,
+  "test_size": null,
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "fractions": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "accuracy_margin": 0.01,
+  "bootstrap_iterations": 2000,
+  "model": {
+    "backend": "bert",
+    "id": "google-bert/bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "device": "cuda",
+    "precision": "bf16",
+    "threads": 4,
+    "context_tokens": 256,
+    "action_tokens": 253,
+    "micro_batch": 8,
+    "accumulation": 2,
+    "predict_batch": 32,
+    "epochs": 3,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0
+  },
+  "policy": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "mic_prepared": "../G4_完整分享包/G4_主动上下文选择复现/data/processed/main",
+  "responses": {
+    "dev_questions": 50,
+    "test_questions": 200,
+    "candidates": 1,
+    "max_new_tokens": 64,
+    "progress_every": 16
+  },
+  "ppo": {
+    "episodes": 64,
+    "query_tokens": 256,
+    "answer_tokens": 64,
+    "batch_size": 8,
+    "mini_batch": 4,
+    "epochs": 1,
+    "lr": 1e-05,
+    "kl": 0.02,
+    "min_human_labels": 400,
+    "min_coverage": 0.9,
+    "response_instruction": "Give a direct, helpful answer in one or two complete, short sentences, using at most 40 words. Avoid introductory filler."
+  },
+  "aggregation": {
+    "mode": "relevant_dedup",
+    "response_instruction": "Give a direct, helpful answer in one or two complete, short sentences, using at most 40 words. Avoid introductory filler."
+  }
+}

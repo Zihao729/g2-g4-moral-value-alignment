@@ -1,0 +1,5 @@
+# Separate environment for embedding and synthetic-data generation.
+-r requirements-classifier.txt
+sentence-transformers==5.1.2
+openai==2.21.0
+httpx==0.28.1

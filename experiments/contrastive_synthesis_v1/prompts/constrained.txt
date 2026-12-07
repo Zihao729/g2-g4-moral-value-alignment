@@ -1,0 +1,9 @@
+An ordinary comparison is also supplied: the frozen student classified it correctly with lower entropy than the hard seed. It is a naturally retrieved example, not a controlled counterfactual. Labels may agree or differ.
+
+Before writing the candidate, produce a LOCAL contrast_card grounded in this pair:
+1. key_difference: identify the task-relevant difference between these two texts. Give literal, nonempty seed_evidence and ordinary_evidence quotations from their context or action fields, plus a possible_effect_on_judgment. Do not claim to know the student's hidden reasoning or prove causality from one pair. If labels agree, describe a plausible source of differing difficulty without inventing a label-flipping condition. If labels differ, explain the supported decision distinction. If the pair is not meaningfully comparable, comparable=false and skip.
+2. must_preserve: list the decision conditions from the hard seed that the new example must retain, each with a literal seed quotation. Preserve the act being judged, its relevant relationships and label support, not every word.
+3. may_change: describe incidental content that can vary without changing those conditions. Avoid a universal rule catalog.
+4. seed_label_basis: explain why the label applies to the specified seed action, using a literal evidence quote. Flag unsupported seed labels and skip rather than silently relabeling.
+
+Use the card to generate the final candidate. Return preservation_evidence: for each must_preserve condition, its zero-based condition_index and a literal quotation from the new context or action showing how it is retained. Check this correspondence in the SAME response, revising the draft if needed. Label and format explanations remain metadata and must not be appended to training text. These are auditable claims, not proof that the child remains difficult or useful.

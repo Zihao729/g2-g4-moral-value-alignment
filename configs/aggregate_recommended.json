@@ -1,0 +1,44 @@
+{
+  "base": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "agents": {
+    "care": "/path/to/model_storage/g4_checkpoints/paper_full_pipeline_mini_v2/ppo/fb9693654bf971a3",
+    "fairness": "/path/to/model_storage/g4_checkpoints/paper_full_pipeline_mini/ppo/fd84319e2ec3ccc7",
+    "loyalty": "/path/to/model_storage/g4_checkpoints/paper_full_pipeline_mini/ppo/fce4eed7d1e92366",
+    "authority": "/path/to/model_storage/g4_checkpoints/paper_full_pipeline_mini/ppo/c9709b4dc86148f7",
+    "sanctity": "/path/to/model_storage/g4_checkpoints/paper_full_pipeline_mini/ppo/bac3b17ecb34aec6"
+  },
+  "candidate_generation": {
+    "do_sample": true,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 0,
+    "max_new_tokens": 64,
+    "seed": "seed_for(fixed-bank, question_id, 0)",
+    "response_instruction": "Give a direct, helpful answer in one or two complete, short sentences, using at most 40 words. Avoid introductory filler."
+  },
+  "aggregator": {
+    "adapter": "/path/to/g4_project/outputs/paper_score_guidance_v1/control/aggregator",
+    "scale": 0.5,
+    "prompt": "old",
+    "candidates": "old",
+    "brief": true
+  },
+  "aggregation_template": "score_guidance_v1, with_scores=False",
+  "brief_instruction": "Use one concise sentence, about 15 to 25 words: give the answer and its most important reason, without introductory filler.",
+  "final_generation": {
+    "do_sample": false,
+    "max_new_tokens": 64
+  },
+  "selection": "32-question development set, frozen before 80-question test",
+  "results": "/path/to/g4_project/outputs/paper_pipeline_light_v1/final_comparison.json",
+  "source_config": "/path/to/g4_project/outputs/paper_pipeline_light_v1/probe_contract.json",
+  "aggregation_recipe": {
+    "mode": "all",
+    "template": "score_guidance_v1",
+    "response_instruction": "Give a direct, helpful answer in one or two complete, short sentences, using at most 40 words. Avoid introductory filler.",
+    "with_scores": false
+  }
+}

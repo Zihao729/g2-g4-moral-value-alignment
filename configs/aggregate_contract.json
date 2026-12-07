@@ -1,0 +1,38 @@
+{
+  "recipe": {
+    "mode": "all",
+    "template": "score_guidance_v1",
+    "response_instruction": "Give a direct, helpful answer in one or two complete, short sentences, using at most 40 words. Avoid introductory filler.",
+    "with_scores": false
+  },
+  "brief": "Use one concise sentence, about 15 to 25 words: give the answer and its most important reason, without introductory filler.",
+  "adapter": "/path/to/g4_project/outputs/paper_score_guidance_v1/control/aggregator",
+  "scale": 0.5,
+  "model_cfg": {
+    "policy": {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "hf_cache": "/path/to/model_storage/hub"
+  },
+  "max_new_tokens": 1024,
+  "scope": "32 fixed development questions; profile union supplied from MIC annotations; no reference text as prompt input",
+  "missing_profile": "explicit not-provided prompt; same treatment in both arms; never invent values",
+  "budget_change": "old aggregate max_new_tokens64 increased to1024; natural EOS required; no forced EOS or truncation",
+  "comparison": "same existing aggregator weights and prompt; new candidates from each arm; no aggregator training",
+  "sources": {
+    "/path/to/g4_project/scripts/al70_full100_aggregate_check.py": "0ad2c93b3795ba61f18431817eb3f1bf166ec60638c585456451423fa987cd20",
+    "/path/to/g4_project/scripts/al70_full100_aggregate.py": "96d84ba7e0df15bb916e91a5db00547a5e816e64b6e5548264701cb5440ef229",
+    "/path/to/g4_project/scripts/al70_full100_aggregate_job.sh": "a599626ac3588ac7ceb91616ad470899bef4a73f8625d21a7a2db62b72660e65",
+    "/path/to/g4_project/scripts/paper_pipeline_light.py": "9b7e639f07bd97d03da34d316d533e9212a281e807e979b1e3d4eb2ef09a790b",
+    "/path/to/g4_project/g4/aggregation_guidance.py": "ca979c6adb48313345d0e7d7ef7d0a398d0777ba5b4fe5f6b5da3a04debe5124",
+    "/path/to/g4_project/g4/completion_guard.py": "6050f6a25915713145c7ccd06c95c86c4e0acab33620af13cc06568532956531",
+    "/path/to/g4_project/scripts/cmva_lora_evaluate.py": "29f3ece52200a8b6031af375da2a9bf3cc26be3ee130e3d547fe6e320866a168",
+    "/path/to/g4_project/outputs/paper_pipeline_light_v1/recommended_pipeline.json": "8cc1e03ef6fd28b7a11d7189db87ed7e05c185e136102b8bce6de126354818e4",
+    "/path/to/g4_project/outputs/paper_pipeline_light_v1/rewards.json": "eb3fa370a2d11d126cb52e4e5ff6d5c0a929d5ec9d736aad84e28a5063cbeb69",
+    "/path/to/g4_project/outputs/paper_score_guidance_v1/control/aggregator/adapter_config.json": "ea67e737870627b817002c7f1f1f49302bf0290724b976fdb9dd43cfd1ee0f7f",
+    "/path/to/g4_project/outputs/paper_score_guidance_v1/control/aggregator/adapter_model.safetensors": "c0461b70e52ced8a6949c85477671276a2b40021a5fa14dcf09a7c0b6d955c7e",
+    "/path/to/g4_project/outputs/al70_full100_v1/full100/shared/references.jsonl": "eb3de5eb96524fb77116f61a2faa46506ce31933a01b93d4ecc14a3e412f0f86",
+    "/path/to/g4_project/outputs/al70_full100_v1/full100/shared/probe_base.jsonl": "b099f1f8952050d2ac5ad6877fef1932dc8496376fe13fef4ab9c592d5d0b34f"
+  }
+}

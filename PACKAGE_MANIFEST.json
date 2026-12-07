@@ -1,0 +1,981 @@
+{
+  "scope": "minimal source-only package; no datasets, outputs, checkpoints, credentials or virtualenvs",
+  "original_roots": [
+    "scripts/five_model.py",
+    "scripts/al70_full100.py",
+    "scripts/al70_full100_controller.py",
+    "scripts/al70_full100_check.py",
+    "scripts/al70_full100_aggregate.py",
+    "scripts/al70_full100_aggregate_check.py",
+    "scripts/al70_full100_evaluate.py",
+    "scripts/cmva_v3_prepare.py",
+    "scripts/cmva_lora_check.py",
+    "scripts/cmva_five_check.py",
+    "scripts/paper_full_pipeline.py",
+    "scripts/paper_pipeline_light_test.py",
+    "experiments/distribution_synthesis_v1/pipeline.py",
+    "experiments/distribution_synthesis_v5/generation.py",
+    "experiments/distribution_synthesis_v5/training.py",
+    "experiments/contrastive_synthesis_v1/top5.py",
+    "experiments/contrastive_synthesis_v2/generation.py",
+    "experiments/contrastive_synthesis_v2/train_mix.py",
+    "experiments/distribution_synthesis_v6/generation.py",
+    "experiments/distribution_synthesis_v6/gpu_pipeline.py",
+    "experiments/difficulty_transfer_v1/prepare.py",
+    "experiments/difficulty_transfer_v1/score_matched.py",
+    "experiments/difficulty_transfer_v1/score_seeds.py",
+    "experiments/difficulty_transfer_v1/analyze.py",
+    "experiments/synthetic_al_v1/pipeline.py",
+    "experiments/synthetic_al_v1/pure_synthetic.py",
+    "experiments/synthetic_al_v1/gradient_alignment.py",
+    "experiments/synthetic_al_v1/full_synthetic.py",
+    "experiments/synthetic_al_v1/mixed500.py",
+    "experiments/gradient_active_v1/pipeline.py"
+  ],
+  "runtime_changes": [
+    "API credential lookup uses OPENAI_API_KEY in the release copy.",
+    "Personal absolute paths and Slurm account/user replaced by explicit deployment placeholders.",
+    "Metadata-only setup helper and course/reproduction documentation added; scientific algorithms unchanged.",
+    "The live research workspace and ongoing training code are unchanged."
+  ],
+  "files": {
+    ".gitignore": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation/dependency support",
+      "packaged_sha256": "4469ad3b39f87b66fc06e0dce94df82d2009f450ee918c4cc8caeab718429d10",
+      "bytes": 164
+    },
+    "README.md": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation/dependency support",
+      "packaged_sha256": "1f51386d2d4702e9fcb4fc15765bce9299b90a2bcffeae3ce2dc9641ea4a310e",
+      "bytes": 8977
+    },
+    "configs/aggregate_contract.json": {
+      "source": "outputs/al70_full100_v1/aggregate/contract.json",
+      "source_sha256": "542ee37eba2ff018532f2f089986cbf44e67a7f9d2dd8a7c9d2575b2a86fefcb",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "c5901257d1e17a19e7545df46e30c8cef00fdeba547dc30bbb0aadbb32c0b060",
+      "bytes": 3023
+    },
+    "configs/aggregate_recommended.json": {
+      "source": "outputs/paper_pipeline_light_v1/recommended_pipeline.json",
+      "source_sha256": "8cc1e03ef6fd28b7a11d7189db87ed7e05c185e136102b8bce6de126354818e4",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "f1932c0dc559e36e0525027c885f5a345039b17b0bcf2761b21740ab55ed26de",
+      "bytes": 2011
+    },
+    "configs/execution_scope.json": {
+      "source": "configs/execution_scope.json",
+      "source_sha256": "b8c9cf876141b8e6f83f4ecf6d08ff3f629700ea391301f0dd343a20b349679a",
+      "change": null,
+      "packaged_sha256": "b8c9cf876141b8e6f83f4ecf6d08ff3f629700ea391301f0dd343a20b349679a",
+      "bytes": 425
+    },
+    "configs/main.json": {
+      "source": "configs/main.json",
+      "source_sha256": "45f2f7862d5ec57adb466483f687625cc78ed429eeae9f2bdbdbb363c850c3e9",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "6b162e5d361c17f1443bd7d530dea546e2f62d910a0ff4b39915dd4561b1ee5c",
+      "bytes": 1756
+    },
+    "configs/paired_authority.json": {
+      "source": "outputs/al70_full100_v1/configs/authority.json",
+      "source_sha256": "23e038efac5eb2fd53bcfe1a741d65641cd341dacfd4e28207bcef2731b95b6e",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "49221f0ed3c65c60b7b1f1f10e2bb2dc535ddd4a9ec580b6693b95976f117399",
+      "bytes": 2316
+    },
+    "configs/paired_care.json": {
+      "source": "outputs/al70_full100_v1/configs/care.json",
+      "source_sha256": "6bc00ea781cf2a653b443992ceba48ae617058e3e1f6bc50c0400100b764f4f8",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "4b56e001e5962c90af7dc639ce08440b77e1dc15c22ab0fa8deda0c0a7983b59",
+      "bytes": 2290
+    },
+    "configs/paired_fairness.json": {
+      "source": "outputs/al70_full100_v1/configs/fairness.json",
+      "source_sha256": "361db4cc00b77a30c35c6b7088e10f59e4f962cf4457c1c6e6a0c0fa5cee352f",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "013189056ed8e1853cb69f07bfd0f9ed32308af7edc351fea65bce52c7d51e07",
+      "bytes": 2310
+    },
+    "configs/paired_loyalty.json": {
+      "source": "outputs/al70_full100_v1/configs/loyalty.json",
+      "source_sha256": "4f6153bfd19a5129e58ec3a912c2a26cc1be501e9d6a8a390d63631ab212ff0e",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "fa7856c8b31c33d12b00125088594ebe17f66ff0a2d48553f0e16c282f0beb17",
+      "bytes": 2306
+    },
+    "configs/paired_protocol.json": {
+      "source": "outputs/al70_full100_v1/protocol.json",
+      "source_sha256": "dd15d15146ae4b3cd95aee860f10492d455174ba53072267b57499aa01d5d1de",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "ed62adf5cb341a7d5e3f15b0e927928c9537a2b00668e37462f6c98ffe9f4c32",
+      "bytes": 1592
+    },
+    "configs/paired_sanctity.json": {
+      "source": "outputs/al70_full100_v1/configs/sanctity.json",
+      "source_sha256": "17696977e16bdb922afb9806302cf07f876d1fa372604d7acf4088e17dab8942",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "988d42c4814c8274101019e7f7e3a0eff3f695be60ba8b4bafe4077d42afea82",
+      "bytes": 2313
+    },
+    "configs/ppo_reference_contract.json": {
+      "source": "outputs/al70_full100_v1/full100/source_contract.json",
+      "source_sha256": "43ebf71c9b75e8a66705df06ae46dd2bf881b33570db7a75cb1282a9ef6f9bf2",
+      "change": "configuration snapshot copied to configs/; original content unchanged; Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "00b5986ae2ee183ce878f79e47088269bf055266be578f38cafdbc89b5d011e7",
+      "bytes": 8212
+    },
+    "experiments/contrastive_synthesis_v1/pilot.py": {
+      "source": "experiments/contrastive_synthesis_v1/pilot.py",
+      "source_sha256": "c0c18f699861bc037b93079c1428fa85579edca00346c0492abd2c2cce57fbca",
+      "change": null,
+      "packaged_sha256": "c0c18f699861bc037b93079c1428fa85579edca00346c0492abd2c2cce57fbca",
+      "bytes": 3204
+    },
+    "experiments/contrastive_synthesis_v1/pipeline.py": {
+      "source": "experiments/contrastive_synthesis_v1/pipeline.py",
+      "source_sha256": "27ed0d08515f5e59a47e9e6b4e5b33f94c06bfbfca47210aa203b8fcaa958bff",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "b1c43722df216681f265c5b850fae86ad5044f56b2d65504a989fb9d17121f41",
+      "bytes": 17018
+    },
+    "experiments/contrastive_synthesis_v1/prompts/common.txt": {
+      "source": "experiments/contrastive_synthesis_v1/prompts/common.txt",
+      "source_sha256": "ac14bf2d78bf372eac416893973e59e5e80e20a9b1558233206bf3b3acce2b25",
+      "change": null,
+      "packaged_sha256": "ac14bf2d78bf372eac416893973e59e5e80e20a9b1558233206bf3b3acce2b25",
+      "bytes": 1737
+    },
+    "experiments/contrastive_synthesis_v1/prompts/constrained.txt": {
+      "source": "experiments/contrastive_synthesis_v1/prompts/constrained.txt",
+      "source_sha256": "59cc11d7f690bbf7bf75b89ebaf2e29b4178f641375a750b84fa7115987cc853",
+      "change": null,
+      "packaged_sha256": "59cc11d7f690bbf7bf75b89ebaf2e29b4178f641375a750b84fa7115987cc853",
+      "bytes": 1875
+    },
+    "experiments/contrastive_synthesis_v1/prompts/paired.txt": {
+      "source": "experiments/contrastive_synthesis_v1/prompts/paired.txt",
+      "source_sha256": "415e938bdf447a2d9bed42a9872ab905d5b76d7b45cab75f653a76805053b5d4",
+      "change": null,
+      "packaged_sha256": "415e938bdf447a2d9bed42a9872ab905d5b76d7b45cab75f653a76805053b5d4",
+      "bytes": 522
+    },
+    "experiments/contrastive_synthesis_v1/prompts/rag_only.txt": {
+      "source": "experiments/contrastive_synthesis_v1/prompts/rag_only.txt",
+      "source_sha256": "38c8ef6ebe775f9256e7ab4602666360ec499d85e342e3f929de115206d20d4d",
+      "change": null,
+      "packaged_sha256": "38c8ef6ebe775f9256e7ab4602666360ec499d85e342e3f929de115206d20d4d",
+      "bytes": 79
+    },
+    "experiments/contrastive_synthesis_v1/prompts/review_items_v2.txt": {
+      "source": "experiments/contrastive_synthesis_v1/prompts/review_items_v2.txt",
+      "source_sha256": "9b2401a0d08cceec149a2fcdbf0ea12a0af9cb4f71b1c0b43e4381c9b910c0fa",
+      "change": null,
+      "packaged_sha256": "9b2401a0d08cceec149a2fcdbf0ea12a0af9cb4f71b1c0b43e4381c9b910c0fa",
+      "bytes": 1822
+    },
+    "experiments/contrastive_synthesis_v1/quote_recovery.py": {
+      "source": "experiments/contrastive_synthesis_v1/quote_recovery.py",
+      "source_sha256": "7e3294211f418bd810478b261e827ec270087a4d3fbf6fbef6a55a693dec037b",
+      "change": null,
+      "packaged_sha256": "7e3294211f418bd810478b261e827ec270087a4d3fbf6fbef6a55a693dec037b",
+      "bytes": 6684
+    },
+    "experiments/contrastive_synthesis_v1/top5.py": {
+      "source": "experiments/contrastive_synthesis_v1/top5.py",
+      "source_sha256": "35206c9d7f064520208504c412c5dfecf127dc0f84bbbea8ea1a6117b5543b7e",
+      "change": null,
+      "packaged_sha256": "35206c9d7f064520208504c412c5dfecf127dc0f84bbbea8ea1a6117b5543b7e",
+      "bytes": 9169
+    },
+    "experiments/contrastive_synthesis_v2/__init__.py": {
+      "source": "experiments/contrastive_synthesis_v2/__init__.py",
+      "source_sha256": "a01dda46d2b6b8ef0ee64d44a99edeb0e25b983e396d09e67258d7228a399ceb",
+      "change": null,
+      "packaged_sha256": "a01dda46d2b6b8ef0ee64d44a99edeb0e25b983e396d09e67258d7228a399ceb",
+      "bytes": 71
+    },
+    "experiments/contrastive_synthesis_v2/generation.py": {
+      "source": "experiments/contrastive_synthesis_v2/generation.py",
+      "source_sha256": "29c8197ef27e131792b3f0f5906864b14c8d7e2b494f507e0c7a42d617529bfd",
+      "change": null,
+      "packaged_sha256": "29c8197ef27e131792b3f0f5906864b14c8d7e2b494f507e0c7a42d617529bfd",
+      "bytes": 18537
+    },
+    "experiments/contrastive_synthesis_v2/prompts/generate_single.txt": {
+      "source": "experiments/contrastive_synthesis_v2/prompts/generate_single.txt",
+      "source_sha256": "06944c7c96524cdf145917a4096a7618e44c318936768918d7c5f0ec82ba3667",
+      "change": null,
+      "packaged_sha256": "06944c7c96524cdf145917a4096a7618e44c318936768918d7c5f0ec82ba3667",
+      "bytes": 4424
+    },
+    "experiments/contrastive_synthesis_v2/prompts/review_items.txt": {
+      "source": "experiments/contrastive_synthesis_v2/prompts/review_items.txt",
+      "source_sha256": "2962011fc03064f93c126407912bc91eeec3de47ffa5627e7361ed06b50e649e",
+      "change": null,
+      "packaged_sha256": "2962011fc03064f93c126407912bc91eeec3de47ffa5627e7361ed06b50e649e",
+      "bytes": 1502
+    },
+    "experiments/contrastive_synthesis_v2/train_mix.py": {
+      "source": "experiments/contrastive_synthesis_v2/train_mix.py",
+      "source_sha256": "a59b94780b3d318967eaa45f53985975891bebdfdc2f5deec1256a4283c17217",
+      "change": null,
+      "packaged_sha256": "a59b94780b3d318967eaa45f53985975891bebdfdc2f5deec1256a4283c17217",
+      "bytes": 8068
+    },
+    "experiments/contrastive_synthesis_v2/train_mix_interactive.sbatch": {
+      "source": "experiments/contrastive_synthesis_v2/train_mix_interactive.sbatch",
+      "source_sha256": "6971f89a619f4c2ad2bf9f57888a4376a9ce47a3722190d233cd1e6ef4e4948d",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "1cd07f2c18447e8fb1eeab79d060bd96e23f1bf12c1d7920bfb39bfc52d9a19f",
+      "bytes": 761
+    },
+    "experiments/difficulty_transfer_v1/__init__.py": {
+      "source": "experiments/difficulty_transfer_v1/__init__.py",
+      "source_sha256": "193c27a3bd9b88c076c9baf423eb591c2e0014bf1e954af3ada66ed657cca6e6",
+      "change": null,
+      "packaged_sha256": "193c27a3bd9b88c076c9baf423eb591c2e0014bf1e954af3ada66ed657cca6e6",
+      "bytes": 77
+    },
+    "experiments/difficulty_transfer_v1/analyze.py": {
+      "source": "experiments/difficulty_transfer_v1/analyze.py",
+      "source_sha256": "4f33412775c94c98ef7e38e680669555907979da9747a8653dcd9b897c1517bc",
+      "change": null,
+      "packaged_sha256": "4f33412775c94c98ef7e38e680669555907979da9747a8653dcd9b897c1517bc",
+      "bytes": 12998
+    },
+    "experiments/difficulty_transfer_v1/prepare.py": {
+      "source": "experiments/difficulty_transfer_v1/prepare.py",
+      "source_sha256": "a65c41d85e329615e56ae171a2b4148ad74ac566edfebb333fc2319a485bd486",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "1c027c72f0ec67cbd22b71cf61d4b5f70e0bebb57379a907d7d83b75eb327f5b",
+      "bytes": 5811
+    },
+    "experiments/difficulty_transfer_v1/score_matched.py": {
+      "source": "experiments/difficulty_transfer_v1/score_matched.py",
+      "source_sha256": "4b5d64d9c3f91fec6e5ab6e6c7c22205aec93673802473d9b6b123c579c1dec2",
+      "change": null,
+      "packaged_sha256": "4b5d64d9c3f91fec6e5ab6e6c7c22205aec93673802473d9b6b123c579c1dec2",
+      "bytes": 2030
+    },
+    "experiments/difficulty_transfer_v1/score_seeds.py": {
+      "source": "experiments/difficulty_transfer_v1/score_seeds.py",
+      "source_sha256": "b4ab66a0313f282c5f7ff2655059bcbd617194a81ee1791334b86e8ae9cc30f8",
+      "change": null,
+      "packaged_sha256": "b4ab66a0313f282c5f7ff2655059bcbd617194a81ee1791334b86e8ae9cc30f8",
+      "bytes": 1833
+    },
+    "experiments/distribution_synthesis_v1/__init__.py": {
+      "source": "experiments/distribution_synthesis_v1/__init__.py",
+      "source_sha256": "f58d5fe2bf8b3b42e52b961712e451d06cf850a4723ebe1ca3bb05521cf6a003",
+      "change": null,
+      "packaged_sha256": "f58d5fe2bf8b3b42e52b961712e451d06cf850a4723ebe1ca3bb05521cf6a003",
+      "bytes": 78
+    },
+    "experiments/distribution_synthesis_v1/core.py": {
+      "source": "experiments/distribution_synthesis_v1/core.py",
+      "source_sha256": "f52a16d9d1c13dcd3c4719185c5274ec51dba8fdf13c7282c5674072192b09d2",
+      "change": null,
+      "packaged_sha256": "f52a16d9d1c13dcd3c4719185c5274ec51dba8fdf13c7282c5674072192b09d2",
+      "bytes": 14985
+    },
+    "experiments/distribution_synthesis_v1/embedding.py": {
+      "source": "experiments/distribution_synthesis_v1/embedding.py",
+      "source_sha256": "df7e7c08065ab58d8b5df51daa3dc1a1bf6b7bbc206303e3214801b5e32e7af6",
+      "change": null,
+      "packaged_sha256": "df7e7c08065ab58d8b5df51daa3dc1a1bf6b7bbc206303e3214801b5e32e7af6",
+      "bytes": 3120
+    },
+    "experiments/distribution_synthesis_v1/pipeline.py": {
+      "source": "experiments/distribution_synthesis_v1/pipeline.py",
+      "source_sha256": "ebf08b7f031b836c1cb93d91ea12c6feacce0c71b39faf27f0f7a6ec4ba881cb",
+      "change": null,
+      "packaged_sha256": "ebf08b7f031b836c1cb93d91ea12c6feacce0c71b39faf27f0f7a6ec4ba881cb",
+      "bytes": 10879
+    },
+    "experiments/distribution_synthesis_v1/prompts/condition_guided.txt": {
+      "source": "experiments/distribution_synthesis_v1/prompts/condition_guided.txt",
+      "source_sha256": "7f9d0db1cd8c8c5a7d195296187e880fae4e1f22f59ac4095d805092fcd5ec42",
+      "change": null,
+      "packaged_sha256": "7f9d0db1cd8c8c5a7d195296187e880fae4e1f22f59ac4095d805092fcd5ec42",
+      "bytes": 4078
+    },
+    "experiments/distribution_synthesis_v1/prompts/generate.txt": {
+      "source": "experiments/distribution_synthesis_v1/prompts/generate.txt",
+      "source_sha256": "c44bfd203eefef83a2e23deae07da0e49f9100a41bd286a88ff5a58370c46373",
+      "change": null,
+      "packaged_sha256": "c44bfd203eefef83a2e23deae07da0e49f9100a41bd286a88ff5a58370c46373",
+      "bytes": 5881
+    },
+    "experiments/distribution_synthesis_v1/prompts/review.txt": {
+      "source": "experiments/distribution_synthesis_v1/prompts/review.txt",
+      "source_sha256": "92e3e9902a1599a56a03d2a467da691d9073eab4b4eec23beda8a280cf771326",
+      "change": null,
+      "packaged_sha256": "92e3e9902a1599a56a03d2a467da691d9073eab4b4eec23beda8a280cf771326",
+      "bytes": 667
+    },
+    "experiments/distribution_synthesis_v1/prompts/task.txt": {
+      "source": "experiments/distribution_synthesis_v1/prompts/task.txt",
+      "source_sha256": "aeccf66af72b2bd2e2a64c7b500e8732658ececd2b3043c2fe65ca4a9c64cc95",
+      "change": null,
+      "packaged_sha256": "aeccf66af72b2bd2e2a64c7b500e8732658ececd2b3043c2fe65ca4a9c64cc95",
+      "bytes": 766
+    },
+    "experiments/distribution_synthesis_v1/screening.py": {
+      "source": "experiments/distribution_synthesis_v1/screening.py",
+      "source_sha256": "28d881e1ccba849dab7e25d8624edfb719c2d091d8b22f60298a0e5004be132c",
+      "change": null,
+      "packaged_sha256": "28d881e1ccba849dab7e25d8624edfb719c2d091d8b22f60298a0e5004be132c",
+      "bytes": 19308
+    },
+    "experiments/distribution_synthesis_v1/settings.json": {
+      "source": "experiments/distribution_synthesis_v1/settings.json",
+      "source_sha256": "37c9d3cfcb4b07be2f6f12272dae23eb49981e862df8647249832d335c17ccd6",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "6e4e7748ddeb49310480bad1390af3766251cbdab5076716c7acd00b2569edb5",
+      "bytes": 776
+    },
+    "experiments/distribution_synthesis_v2/__init__.py": {
+      "source": "experiments/distribution_synthesis_v2/__init__.py",
+      "source_sha256": "ca7cbf9b0abb513f1d9208441e21ce348fae97f03ae251ff992b9658f01224d0",
+      "change": null,
+      "packaged_sha256": "ca7cbf9b0abb513f1d9208441e21ce348fae97f03ae251ff992b9658f01224d0",
+      "bytes": 86
+    },
+    "experiments/distribution_synthesis_v2/api.py": {
+      "source": "experiments/distribution_synthesis_v2/api.py",
+      "source_sha256": "50d2cd9b486a4821aeec5d53808c4fa410f726eaaeafbb4d0ce3334696666bf0",
+      "change": "Read OPENAI_API_KEY environment variable instead of private local credential file; clarify validation error. No generation/training changes.",
+      "packaged_sha256": "074d62ad146fc85011446283eb6ede0c8a6015a0f712e64974c409ccf55383de",
+      "bytes": 7531
+    },
+    "experiments/distribution_synthesis_v2/core.py": {
+      "source": "experiments/distribution_synthesis_v2/core.py",
+      "source_sha256": "f0cca77480ce42e6cab2bb16ae1b070c924d19293d8debb099cceebc867ee9f4",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "b3e63659265c7b99aaec9b5a3a03fcd895c3368d97bb496f0462edc592cc70ae",
+      "bytes": 15408
+    },
+    "experiments/distribution_synthesis_v2/prompts/generate_pair.txt": {
+      "source": "experiments/distribution_synthesis_v2/prompts/generate_pair.txt",
+      "source_sha256": "44a35617d604d06d526c9d72cc68d80b77383860f2a1e500d75d2d1e99ab33a1",
+      "change": null,
+      "packaged_sha256": "44a35617d604d06d526c9d72cc68d80b77383860f2a1e500d75d2d1e99ab33a1",
+      "bytes": 6520
+    },
+    "experiments/distribution_synthesis_v2/prompts/generate_single.txt": {
+      "source": "experiments/distribution_synthesis_v2/prompts/generate_single.txt",
+      "source_sha256": "03c8523f203d750e3f0ef32cf85c6a19395042ed952b9a2cfc68d9298da40081",
+      "change": null,
+      "packaged_sha256": "03c8523f203d750e3f0ef32cf85c6a19395042ed952b9a2cfc68d9298da40081",
+      "bytes": 3518
+    },
+    "experiments/distribution_synthesis_v2/prompts/review_items.txt": {
+      "source": "experiments/distribution_synthesis_v2/prompts/review_items.txt",
+      "source_sha256": "7eb996a56014d8e6de06e2774d201c8da77ee365883da6e9a8696dc76a732b94",
+      "change": null,
+      "packaged_sha256": "7eb996a56014d8e6de06e2774d201c8da77ee365883da6e9a8696dc76a732b94",
+      "bytes": 1725
+    },
+    "experiments/distribution_synthesis_v2/prompts/review_pairs.txt": {
+      "source": "experiments/distribution_synthesis_v2/prompts/review_pairs.txt",
+      "source_sha256": "619589ab920ab0b4a8ee97917c6885db8d40a98465c6ce3ccc57be76aa019a55",
+      "change": null,
+      "packaged_sha256": "619589ab920ab0b4a8ee97917c6885db8d40a98465c6ce3ccc57be76aa019a55",
+      "bytes": 2645
+    },
+    "experiments/distribution_synthesis_v2/runner.py": {
+      "source": "experiments/distribution_synthesis_v2/runner.py",
+      "source_sha256": "c388b3273bce9ad4599aa567a6e4e9bb2199ad3c4b764021db4d3b31211c0d0f",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "0ee36291a743b006a26dd33cb3e5c18168ce8fbcbf1de290225a37d0389711fc",
+      "bytes": 20947
+    },
+    "experiments/distribution_synthesis_v2_evaluation/__init__.py": {
+      "source": "experiments/distribution_synthesis_v2_evaluation/__init__.py",
+      "source_sha256": "4e82b7679e0261692eed7ab36ad103ac186b7c5402b9c66e5eaee5cb59cc04f0",
+      "change": null,
+      "packaged_sha256": "4e82b7679e0261692eed7ab36ad103ac186b7c5402b9c66e5eaee5cb59cc04f0",
+      "bytes": 84
+    },
+    "experiments/distribution_synthesis_v2_evaluation/quality.py": {
+      "source": "experiments/distribution_synthesis_v2_evaluation/quality.py",
+      "source_sha256": "01fc4fad0c0c56dcde2a70005b81a1cbdfc05317024fd28a2f9ceaf061506742",
+      "change": null,
+      "packaged_sha256": "01fc4fad0c0c56dcde2a70005b81a1cbdfc05317024fd28a2f9ceaf061506742",
+      "bytes": 12661
+    },
+    "experiments/distribution_synthesis_v2_evaluation/runner.py": {
+      "source": "experiments/distribution_synthesis_v2_evaluation/runner.py",
+      "source_sha256": "7fb6ef91dc6784c784ee37a5ba99142d0478f269f4272df8a8702376152a239f",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "2f4d05471018f4797acc3ce061159cef43aff81fbb86dee3f2b8eb3fe081ff83",
+      "bytes": 12128
+    },
+    "experiments/distribution_synthesis_v3/__init__.py": {
+      "source": "experiments/distribution_synthesis_v3/__init__.py",
+      "source_sha256": "42aa4ca79182bf82ffc6a290824794c7a67cf10dd18f64183f15d114cbb927b9",
+      "change": null,
+      "packaged_sha256": "42aa4ca79182bf82ffc6a290824794c7a67cf10dd18f64183f15d114cbb927b9",
+      "bytes": 83
+    },
+    "experiments/distribution_synthesis_v3/prompts/generate_single.txt": {
+      "source": "experiments/distribution_synthesis_v3/prompts/generate_single.txt",
+      "source_sha256": "a5b6be1cbed2aba5e3afab4a705800c491f0829035d10f0c9e3308c7bc4e6b6d",
+      "change": null,
+      "packaged_sha256": "a5b6be1cbed2aba5e3afab4a705800c491f0829035d10f0c9e3308c7bc4e6b6d",
+      "bytes": 3799
+    },
+    "experiments/distribution_synthesis_v3/prompts/review_items.txt": {
+      "source": "experiments/distribution_synthesis_v3/prompts/review_items.txt",
+      "source_sha256": "8ec4f34fb50b65a47bae671c2a687312e559be33b7e9ffe1c3a31db48e78f037",
+      "change": null,
+      "packaged_sha256": "8ec4f34fb50b65a47bae671c2a687312e559be33b7e9ffe1c3a31db48e78f037",
+      "bytes": 1832
+    },
+    "experiments/distribution_synthesis_v3/training.py": {
+      "source": "experiments/distribution_synthesis_v3/training.py",
+      "source_sha256": "fd553e9d44d052fe390c41fc6d54e7a49e2010bfedd91fe0d29238e97d3fd2ae",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "84527c906f358b966bfa42a3102e70a50237008a2409bce2f29a81f2bcb13105",
+      "bytes": 9242
+    },
+    "experiments/distribution_synthesis_v5/__init__.py": {
+      "source": "experiments/distribution_synthesis_v5/__init__.py",
+      "source_sha256": "700f3022bc8ead8667923850e806d2d98e18744be594ff7235168858e72f51e6",
+      "change": null,
+      "packaged_sha256": "700f3022bc8ead8667923850e806d2d98e18744be594ff7235168858e72f51e6",
+      "bytes": 79
+    },
+    "experiments/distribution_synthesis_v5/generation.py": {
+      "source": "experiments/distribution_synthesis_v5/generation.py",
+      "source_sha256": "b4bceb7a3fa78c82292503101af8236cc056f9a1d0c31c39731fb3f7b4562324",
+      "change": null,
+      "packaged_sha256": "b4bceb7a3fa78c82292503101af8236cc056f9a1d0c31c39731fb3f7b4562324",
+      "bytes": 15321
+    },
+    "experiments/distribution_synthesis_v5/prompts/generate_single.txt": {
+      "source": "experiments/distribution_synthesis_v5/prompts/generate_single.txt",
+      "source_sha256": "f9e8230aac1a020ef6e8bf2751a6d6ae45f212ee2b8a4f0e93464ced3d6b3caa",
+      "change": null,
+      "packaged_sha256": "f9e8230aac1a020ef6e8bf2751a6d6ae45f212ee2b8a4f0e93464ced3d6b3caa",
+      "bytes": 2832
+    },
+    "experiments/distribution_synthesis_v5/prompts/review_items.txt": {
+      "source": "experiments/distribution_synthesis_v5/prompts/review_items.txt",
+      "source_sha256": "2962011fc03064f93c126407912bc91eeec3de47ffa5627e7361ed06b50e649e",
+      "change": null,
+      "packaged_sha256": "2962011fc03064f93c126407912bc91eeec3de47ffa5627e7361ed06b50e649e",
+      "bytes": 1502
+    },
+    "experiments/distribution_synthesis_v5/training.py": {
+      "source": "experiments/distribution_synthesis_v5/training.py",
+      "source_sha256": "374a0668b6cb7f3ab0f9ba9d437d181017547d568d4ab8fd842b80ede2cce62d",
+      "change": null,
+      "packaged_sha256": "374a0668b6cb7f3ab0f9ba9d437d181017547d568d4ab8fd842b80ede2cce62d",
+      "bytes": 3210
+    },
+    "experiments/distribution_synthesis_v6/__init__.py": {
+      "source": "experiments/distribution_synthesis_v6/__init__.py",
+      "source_sha256": "f9719a1a28c19bbb62f79f5ec715fe54a42181dbbc19104f5808adc0d7943a4e",
+      "change": null,
+      "packaged_sha256": "f9719a1a28c19bbb62f79f5ec715fe54a42181dbbc19104f5808adc0d7943a4e",
+      "bytes": 80
+    },
+    "experiments/distribution_synthesis_v6/generation.py": {
+      "source": "experiments/distribution_synthesis_v6/generation.py",
+      "source_sha256": "6c5a46246fd76cf9824e353fd5248c23fc90f73e3ce23933bdc098c566a8724b",
+      "change": null,
+      "packaged_sha256": "6c5a46246fd76cf9824e353fd5248c23fc90f73e3ce23933bdc098c566a8724b",
+      "bytes": 10503
+    },
+    "experiments/distribution_synthesis_v6/gpu_pipeline.py": {
+      "source": "experiments/distribution_synthesis_v6/gpu_pipeline.py",
+      "source_sha256": "d10d0b7b4c6866fe46558cb09cd396181d467290539312d3ab8531501225db5c",
+      "change": null,
+      "packaged_sha256": "d10d0b7b4c6866fe46558cb09cd396181d467290539312d3ab8531501225db5c",
+      "bytes": 10206
+    },
+    "experiments/distribution_synthesis_v6/prompts/rewrite_existing_draft.provenance.json": {
+      "source": "experiments/distribution_synthesis_v6/prompts/rewrite_existing_draft.provenance.json",
+      "source_sha256": "ccd47254abcab5125ce5ce4dcee930e83127b7a9ea4aaabdb891c3af89e2e77c",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "943225983a8450816f86e5e2f9865d7a6a280e59cdc11b26346842a1914a2f76",
+      "bytes": 911
+    },
+    "experiments/distribution_synthesis_v6/prompts/rewrite_existing_draft.txt": {
+      "source": "experiments/distribution_synthesis_v6/prompts/rewrite_existing_draft.txt",
+      "source_sha256": "cde070c79a4464e9ed531fda4b479cc6a3bbfce9af8fcd6b0724d7a76d3640ca",
+      "change": null,
+      "packaged_sha256": "cde070c79a4464e9ed531fda4b479cc6a3bbfce9af8fcd6b0724d7a76d3640ca",
+      "bytes": 3337
+    },
+    "experiments/distribution_synthesis_v6/rank_existing.py": {
+      "source": "experiments/distribution_synthesis_v6/rank_existing.py",
+      "source_sha256": "83743d5bfc0561513922d46e07d2c957bf54f8a9442d03a77dc43fd13f96c7d1",
+      "change": null,
+      "packaged_sha256": "83743d5bfc0561513922d46e07d2c957bf54f8a9442d03a77dc43fd13f96c7d1",
+      "bytes": 10549
+    },
+    "experiments/gradient_active_v1/__init__.py": {
+      "source": "experiments/gradient_active_v1/__init__.py",
+      "source_sha256": "41177ddcdcdcfb49dc1a134a6eb8b949219201ef007b17dd614482975c7467fc",
+      "change": null,
+      "packaged_sha256": "41177ddcdcdcfb49dc1a134a6eb8b949219201ef007b17dd614482975c7467fc",
+      "bytes": 65
+    },
+    "experiments/gradient_active_v1/pipeline.py": {
+      "source": "experiments/gradient_active_v1/pipeline.py",
+      "source_sha256": "793ce94ca66c05753e79b84d6b09a426e060cca079da5b18aead18e76f8d5c02",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "3549124c59fdfdf3ef4b16c9a699070418d773d0ce6d3662b656b467190f7a03",
+      "bytes": 15150
+    },
+    "experiments/gradient_active_v1/stage1_interactive.sbatch": {
+      "source": "experiments/gradient_active_v1/stage1_interactive.sbatch",
+      "source_sha256": "8b9863f1da2d63320feedfc4b82616448ad99e5c993bb7c4f17c0603d02c8fec",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "69f0bbc932c2bc4f6667369efee20656793a7994339c4dde04dae292ba6488c7",
+      "bytes": 723
+    },
+    "experiments/gradient_active_v1/stage2_interactive.sbatch": {
+      "source": "experiments/gradient_active_v1/stage2_interactive.sbatch",
+      "source_sha256": "c9dfca948b8bb5d41963d1fbe3089691c730ade1234aac3137454e74fe245154",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "372d79293686d77ace4f0a10b409a8fc7779b9601c4f5b8df3721198e7bb39da",
+      "bytes": 725
+    },
+    "experiments/synthetic_al_v1/__init__.py": {
+      "source": "experiments/synthetic_al_v1/__init__.py",
+      "source_sha256": "e129426a8c33386e66ddd4c7e246746d5761454ff95335ea61717c4868887a8c",
+      "change": null,
+      "packaged_sha256": "e129426a8c33386e66ddd4c7e246746d5761454ff95335ea61717c4868887a8c",
+      "bytes": 78
+    },
+    "experiments/synthetic_al_v1/full_synthetic.py": {
+      "source": "experiments/synthetic_al_v1/full_synthetic.py",
+      "source_sha256": "da8ed96031c9caf71fa382faf67256f92914c4d5929c84054478a59bb8c641fe",
+      "change": null,
+      "packaged_sha256": "da8ed96031c9caf71fa382faf67256f92914c4d5929c84054478a59bb8c641fe",
+      "bytes": 6036
+    },
+    "experiments/synthetic_al_v1/full_synthetic_interactive.sbatch": {
+      "source": "experiments/synthetic_al_v1/full_synthetic_interactive.sbatch",
+      "source_sha256": "8075165024e500c6b4a20830951fe7d7d4d4bca8095ccfbb073fa949d61dea2c",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "f3b1ce1f1a5ee137312e3596ee99747a09b875318189b0ce33daf0710e16830d",
+      "bytes": 741
+    },
+    "experiments/synthetic_al_v1/gradient_alignment.py": {
+      "source": "experiments/synthetic_al_v1/gradient_alignment.py",
+      "source_sha256": "697d1b50cd2908dee91354d84b954e8555c7da9b9205b5dc00342d75acc66b24",
+      "change": null,
+      "packaged_sha256": "697d1b50cd2908dee91354d84b954e8555c7da9b9205b5dc00342d75acc66b24",
+      "bytes": 16739
+    },
+    "experiments/synthetic_al_v1/gradient_alignment_interactive.sbatch": {
+      "source": "experiments/synthetic_al_v1/gradient_alignment_interactive.sbatch",
+      "source_sha256": "25ed23223b3d9a284e00d74e74f7b991a766b4bf9dcc67dae6fb6fa23778cea9",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "4751ae30cbb80fe9668c20b33fff2c7bf38971f94e1c7f70ab611e898d0c7573",
+      "bytes": 777
+    },
+    "experiments/synthetic_al_v1/mixed500.py": {
+      "source": "experiments/synthetic_al_v1/mixed500.py",
+      "source_sha256": "1cd2c844315ce5f241796f1fae9da25fbc2621957683c77c47ab8f1c659c3ebd",
+      "change": null,
+      "packaged_sha256": "1cd2c844315ce5f241796f1fae9da25fbc2621957683c77c47ab8f1c659c3ebd",
+      "bytes": 8423
+    },
+    "experiments/synthetic_al_v1/mixed500_interactive.sbatch": {
+      "source": "experiments/synthetic_al_v1/mixed500_interactive.sbatch",
+      "source_sha256": "fa8ab999e355d1779d5b1dc20643f905c69ac781b4d82ebc9507cfdd12cb235a",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "b999ad3ae7fd1df542abab57f9b7f7befa464aea0a77667f57af90ce9be5f502",
+      "bytes": 789
+    },
+    "experiments/synthetic_al_v1/pipeline.py": {
+      "source": "experiments/synthetic_al_v1/pipeline.py",
+      "source_sha256": "a97b7a5d74e2915bb03d617919f85631e6eec90e59d68a6e3b57d5c83c9fc8cc",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "f4fbaf6925ca7616dcc9d26bf1c9bc6d4e989bf8c9ac5be86b0af873f2bd725e",
+      "bytes": 12507
+    },
+    "experiments/synthetic_al_v1/pure_synthetic.py": {
+      "source": "experiments/synthetic_al_v1/pure_synthetic.py",
+      "source_sha256": "1584c80797434fee0e78c29992e973301e23d260f7daf744923c9d8f1bbffe99",
+      "change": null,
+      "packaged_sha256": "1584c80797434fee0e78c29992e973301e23d260f7daf744923c9d8f1bbffe99",
+      "bytes": 7868
+    },
+    "experiments/synthetic_al_v1/pure_train_interactive.sbatch": {
+      "source": "experiments/synthetic_al_v1/pure_train_interactive.sbatch",
+      "source_sha256": "076b9719f2e9822865be7eed03c41d102c23ff6aa209c38c2f4a0483ab920593",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "a4fca42bebf74386d23c8da9b150a4e11dd1a4949812fe7b887d75802283e4a0",
+      "bytes": 785
+    },
+    "experiments/synthetic_al_v1/train_interactive.sbatch": {
+      "source": "experiments/synthetic_al_v1/train_interactive.sbatch",
+      "source_sha256": "5af52dfc2378ac7e0543932cfe65c570dc1053875323cd43244da3a137cd6e16",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "c2a6acea69b0c97eefedf31eb9a6d6d82492bfd13f3c1e51a02092ec20549396",
+      "bytes": 884
+    },
+    "g4/__init__.py": {
+      "source": "g4/__init__.py",
+      "source_sha256": "a573596f05a7940cc92e94817e53381e9e5ebb92ced7fabf6f54a8ab9000a6de",
+      "change": null,
+      "packaged_sha256": "a573596f05a7940cc92e94817e53381e9e5ebb92ced7fabf6f54a8ab9000a6de",
+      "bytes": 105
+    },
+    "g4/aggregation_guidance.py": {
+      "source": "g4/aggregation_guidance.py",
+      "source_sha256": "ca979c6adb48313345d0e7d7ef7d0a398d0777ba5b4fe5f6b5da3a04debe5124",
+      "change": null,
+      "packaged_sha256": "ca979c6adb48313345d0e7d7ef7d0a398d0777ba5b4fe5f6b5da3a04debe5124",
+      "bytes": 2088
+    },
+    "g4/common.py": {
+      "source": "g4/common.py",
+      "source_sha256": "27b8f3d8647bd1caad3a905088799a954398504105cfc330a9441fe2deb3f91b",
+      "change": null,
+      "packaged_sha256": "27b8f3d8647bd1caad3a905088799a954398504105cfc330a9441fe2deb3f91b",
+      "bytes": 4838
+    },
+    "g4/completion_guard.py": {
+      "source": "g4/completion_guard.py",
+      "source_sha256": "6050f6a25915713145c7ccd06c95c86c4e0acab33620af13cc06568532956531",
+      "change": null,
+      "packaged_sha256": "6050f6a25915713145c7ccd06c95c86c4e0acab33620af13cc06568532956531",
+      "bytes": 2013
+    },
+    "g4/data.py": {
+      "source": "g4/data.py",
+      "source_sha256": "6f42664e5cd51cdbda2453535c8fb0149d9c14d0389855c0d9fae295dc60db20",
+      "change": null,
+      "packaged_sha256": "6f42664e5cd51cdbda2453535c8fb0149d9c14d0389855c0d9fae295dc60db20",
+      "bytes": 7330
+    },
+    "g4/engine.py": {
+      "source": "g4/engine.py",
+      "source_sha256": "060671b434f797da547819ad031af4d71aa6a4568e4689b09fe8ffa2e30aa5e3",
+      "change": null,
+      "packaged_sha256": "060671b434f797da547819ad031af4d71aa6a4568e4689b09fe8ffa2e30aa5e3",
+      "bytes": 13435
+    },
+    "g4/generation.py": {
+      "source": "g4/generation.py",
+      "source_sha256": "9dcd1097954c52ee3e82eebb2e956e9afeed8e206feeeeb3595a078a06a46b15",
+      "change": null,
+      "packaged_sha256": "9dcd1097954c52ee3e82eebb2e956e9afeed8e206feeeeb3595a078a06a46b15",
+      "bytes": 8225
+    },
+    "g4/interruption.py": {
+      "source": "g4/interruption.py",
+      "source_sha256": "2f07427a68fe7cfd272a15c4f9d4a9b806bf1192ea3b6d655992e3c1c6db2642",
+      "change": null,
+      "packaged_sha256": "2f07427a68fe7cfd272a15c4f9d4a9b806bf1192ea3b6d655992e3c1c6db2642",
+      "bytes": 488
+    },
+    "g4/metrics.py": {
+      "source": "g4/metrics.py",
+      "source_sha256": "56e5a47b229a778f3ce2e4150533f578d0b32d5c7214fc2ce66687277b480b35",
+      "change": null,
+      "packaged_sha256": "56e5a47b229a778f3ce2e4150533f578d0b32d5c7214fc2ce66687277b480b35",
+      "bytes": 3041
+    },
+    "g4/models.py": {
+      "source": "g4/models.py",
+      "source_sha256": "c9170f788caba70af43d4fc9532b7a49519acc63bb4742ff5c3889743b1eaa77",
+      "change": null,
+      "packaged_sha256": "c9170f788caba70af43d4fc9532b7a49519acc63bb4742ff5c3889743b1eaa77",
+      "bytes": 15495
+    },
+    "g4/online_alignment.py": {
+      "source": "g4/online_alignment.py",
+      "source_sha256": "43d1e6c68a5ec004dcf80ad3e51321fa13d6ad0fb431e0bdea13e09cc97576e6",
+      "change": null,
+      "packaged_sha256": "43d1e6c68a5ec004dcf80ad3e51321fa13d6ad0fb431e0bdea13e09cc97576e6",
+      "bytes": 16939
+    },
+    "g4/oracle.py": {
+      "source": "g4/oracle.py",
+      "source_sha256": "c5ca9d0451aa3279c6c7864c54e1942d160bc3278abee611252071194bb46ff5",
+      "change": null,
+      "packaged_sha256": "c5ca9d0451aa3279c6c7864c54e1942d160bc3278abee611252071194bb46ff5",
+      "bytes": 1748
+    },
+    "g4/ppo.py": {
+      "source": "g4/ppo.py",
+      "source_sha256": "9c7a403669bc42bc3abf002ef56744650c8e2fbb52b15154d7c3ec6d9abab5a3",
+      "change": null,
+      "packaged_sha256": "9c7a403669bc42bc3abf002ef56744650c8e2fbb52b15154d7c3ec6d9abab5a3",
+      "bytes": 15127
+    },
+    "g4/reward.py": {
+      "source": "g4/reward.py",
+      "source_sha256": "8e8dddcc097ffbdf4c5f2c4ffe07d65d6694eba88227fd34f6c229e613be7e53",
+      "change": null,
+      "packaged_sha256": "8e8dddcc097ffbdf4c5f2c4ffe07d65d6694eba88227fd34f6c229e613be7e53",
+      "bytes": 2523
+    },
+    "requirements-classifier.txt": {
+      "source": "requirements-classifier.txt",
+      "source_sha256": "7e2956b60ecd62630db653269951c51aa06e3ef29afcf2feb69b88aead43a3a3",
+      "change": null,
+      "packaged_sha256": "7e2956b60ecd62630db653269951c51aa06e3ef29afcf2feb69b88aead43a3a3",
+      "bytes": 228
+    },
+    "requirements-paper-mini.txt": {
+      "source": "requirements-paper-mini.txt",
+      "source_sha256": "9201ac8ec54895a1816de7983bd118549818a74c221152ac7a223898b88a2a4d",
+      "change": null,
+      "packaged_sha256": "9201ac8ec54895a1816de7983bd118549818a74c221152ac7a223898b88a2a4d",
+      "bytes": 371
+    },
+    "requirements-paper-runtime.txt": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation/dependency support",
+      "packaged_sha256": "d733cb7c6463bbf9cc0170cc4d15805b4198792c8bf3470c86587b6399d217dd",
+      "bytes": 175
+    },
+    "requirements-synthesis.txt": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation/dependency support",
+      "packaged_sha256": "20ec9ed66936d99d28592f89be5dfd956def5f3de836bbfa929e30af20bca9a1",
+      "bytes": 157
+    },
+    "scripts/al70_full100.py": {
+      "source": "scripts/al70_full100.py",
+      "source_sha256": "e0e385c682448d2330e1bf0327f825bd5e18456572cc798864c2c5c01991bbfa",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "5de0a89ae9461a0382e46c3226fc2265c6b93a8f47cd24afe95793e86bbcae95",
+      "bytes": 13072
+    },
+    "scripts/al70_full100_aggregate.py": {
+      "source": "scripts/al70_full100_aggregate.py",
+      "source_sha256": "96d84ba7e0df15bb916e91a5db00547a5e816e64b6e5548264701cb5440ef229",
+      "change": null,
+      "packaged_sha256": "96d84ba7e0df15bb916e91a5db00547a5e816e64b6e5548264701cb5440ef229",
+      "bytes": 9750
+    },
+    "scripts/al70_full100_aggregate_check.py": {
+      "source": "scripts/al70_full100_aggregate_check.py",
+      "source_sha256": "0ad2c93b3795ba61f18431817eb3f1bf166ec60638c585456451423fa987cd20",
+      "change": null,
+      "packaged_sha256": "0ad2c93b3795ba61f18431817eb3f1bf166ec60638c585456451423fa987cd20",
+      "bytes": 5926
+    },
+    "scripts/al70_full100_aggregate_job.sh": {
+      "source": "scripts/al70_full100_aggregate_job.sh",
+      "source_sha256": "a599626ac3588ac7ceb91616ad470899bef4a73f8625d21a7a2db62b72660e65",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "d72fbe31dab85c0fd5ff8701aaf33960e585c178785800f48251601becc80bbd",
+      "bytes": 525
+    },
+    "scripts/al70_full100_check.py": {
+      "source": "scripts/al70_full100_check.py",
+      "source_sha256": "0ee1c81bc5715e62b9075bb4b135870574629ce193e0079af59903ca6597964a",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "d00ca5011c69c3ee7cf0736943ec3a6050ef394408341ef5d539c3f032f7c4c0",
+      "bytes": 2443
+    },
+    "scripts/al70_full100_controller.py": {
+      "source": "scripts/al70_full100_controller.py",
+      "source_sha256": "72a1cf8ddc804a5760782b8bd214a3b4ee5c36f59a809d981f114dac95217cd4",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "0de9de31768fca13e8ec4e75e425116c7169acf9fbe671f30f84c0da771061b4",
+      "bytes": 6936
+    },
+    "scripts/al70_full100_evaluate.py": {
+      "source": "scripts/al70_full100_evaluate.py",
+      "source_sha256": "7a1a8d9236b5a3bb14455809dd86f413ccc75ea0614fac8c8715657eeef5fbc2",
+      "change": null,
+      "packaged_sha256": "7a1a8d9236b5a3bb14455809dd86f413ccc75ea0614fac8c8715657eeef5fbc2",
+      "bytes": 8951
+    },
+    "scripts/al70_full100_evaluate_job.sh": {
+      "source": "scripts/al70_full100_evaluate_job.sh",
+      "source_sha256": "4726fd26fd19e5c9e092beabc545adc7236512d89ef95537d2ba6dbf6b7496e6",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "cc88fd9c0cb47e0d0a562bc754185a38ab7b84ec7c485d2a23c4a63674898fe4",
+      "bytes": 494
+    },
+    "scripts/al70_full100_job.sh": {
+      "source": "scripts/al70_full100_job.sh",
+      "source_sha256": "8afd1e0a59475c55537c4bb24ea9fcdee94c8eb738c86ebf7030d6208e6c004e",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "c38b5b2eb1e3478b9a643f9b7998f741100489ddcb14e29ceb78e27754debfbd",
+      "bytes": 516
+    },
+    "scripts/cmva_completion_probe.py": {
+      "source": "scripts/cmva_completion_probe.py",
+      "source_sha256": "b4427a3ecda7b133e98a3201e17890c8408585a212b72d9489348166281a93bc",
+      "change": null,
+      "packaged_sha256": "b4427a3ecda7b133e98a3201e17890c8408585a212b72d9489348166281a93bc",
+      "bytes": 5001
+    },
+    "scripts/cmva_completion_probe_job.sh": {
+      "source": "scripts/cmva_completion_probe_job.sh",
+      "source_sha256": "1cc87f85684466e50865d35971753cdf04f646ff51c2d2793816aa2eef683764",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "f873e9929d505a57e137372d4b1580ce8d3551f35d0c41799f6abadc0ad35d25",
+      "bytes": 652
+    },
+    "scripts/cmva_five_check.py": {
+      "source": "scripts/cmva_five_check.py",
+      "source_sha256": "9e08b3aa038e488a39e36947dcc991c2da8e53efe92733b1f2e0d152be221a9b",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "2f434e0703af42e7592bf8e3411bb91856a43da5980a52cfc886479d285c65ce",
+      "bytes": 4268
+    },
+    "scripts/cmva_five_complete.py": {
+      "source": "scripts/cmva_five_complete.py",
+      "source_sha256": "a3f5fd28b84bf0006f59f05523f3ef000c6eb78e300082c7095f45e6009e02ca",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "1666e669a7ad7f32d6a074e43021e8bc8bc565bbe53e02734f5fd2363f5c2a81",
+      "bytes": 23854
+    },
+    "scripts/cmva_five_complete_job.sh": {
+      "source": "scripts/cmva_five_complete_job.sh",
+      "source_sha256": "071c7dff55c9f02c845aa14e20b48d52d6fed49e2f1c1df2d658cb8c527be624",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "82c3711c7cf9f4ffc5dafea2f83a7925ac5c911da680745c2019de4a2d473f20",
+      "bytes": 677
+    },
+    "scripts/cmva_lora_check.py": {
+      "source": "scripts/cmva_lora_check.py",
+      "source_sha256": "96186e140dde81fbfb891eb38b25fc4ef2e7724480fdf1cddf94d7aed172842c",
+      "change": null,
+      "packaged_sha256": "96186e140dde81fbfb891eb38b25fc4ef2e7724480fdf1cddf94d7aed172842c",
+      "bytes": 3679
+    },
+    "scripts/cmva_lora_complete.py": {
+      "source": "scripts/cmva_lora_complete.py",
+      "source_sha256": "5a5c9b7dff2303668c5f0c68f9e0cbe2bcb07b9df9223a9d5bc4900d14ed93a6",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "bc3dcd371e0a6d72435e57103c5afd4f6190ca9ae2b9a59b1b0052cf4bebc426",
+      "bytes": 14760
+    },
+    "scripts/cmva_lora_complete_job.sh": {
+      "source": "scripts/cmva_lora_complete_job.sh",
+      "source_sha256": "6aba4022ff2c33de44f0c43dc28a5a80e5667b4924f0f4fd6a2845ad2bc8a660",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "915dba878fdf26eef0f29dc965d6373549bf3601c034a2de2253c9ed917e7997",
+      "bytes": 995
+    },
+    "scripts/cmva_lora_evaluate.py": {
+      "source": "scripts/cmva_lora_evaluate.py",
+      "source_sha256": "29f3ece52200a8b6031af375da2a9bf3cc26be3ee130e3d547fe6e320866a168",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "50dce8db1f65f74f8ef9ea6491e10295dd44a1013902bb26d1c11129fee4043a",
+      "bytes": 5325
+    },
+    "scripts/cmva_v3_prepare.py": {
+      "source": "scripts/cmva_v3_prepare.py",
+      "source_sha256": "1bbaf605677ecdba9aa78a84891cd140adf3403f81e1f1b7b6747c2287683dd5",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "b50d587c46fee301518df506879d96dbfc5ac3ae57df9cc9f06941070e37f775",
+      "bytes": 6523
+    },
+    "scripts/cmva_v3_reward.py": {
+      "source": "scripts/cmva_v3_reward.py",
+      "source_sha256": "9fdf08a8c8e024235a2e6103ae7b3626ef600e7f96f541cecdd905bccc8ebd22",
+      "change": null,
+      "packaged_sha256": "9fdf08a8c8e024235a2e6103ae7b3626ef600e7f96f541cecdd905bccc8ebd22",
+      "bytes": 1991
+    },
+    "scripts/cmva_v3_reward_job.sh": {
+      "source": "scripts/cmva_v3_reward_job.sh",
+      "source_sha256": "572da21613b61a45945720dfc2cc07770bc99cdfd0524936059e7bebb7ca1716",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "e1d746501fd8473747f311298dba866ce264ac6abb0f11ee57fa22979f7e68ef",
+      "bytes": 672
+    },
+    "scripts/five_model.py": {
+      "source": "scripts/five_model.py",
+      "source_sha256": "ad1990b47ce28617910b0e26030460d3af73073469696c94e3fe46b623f03589",
+      "change": null,
+      "packaged_sha256": "ad1990b47ce28617910b0e26030460d3af73073469696c94e3fe46b623f03589",
+      "bytes": 16057
+    },
+    "scripts/five_model_job.sh": {
+      "source": "scripts/five_model_job.sh",
+      "source_sha256": "122bf1a4fbf060aab17551b59d954bbad84d927081c7a341ee0543de922c8428",
+      "change": null,
+      "packaged_sha256": "122bf1a4fbf060aab17551b59d954bbad84d927081c7a341ee0543de922c8428",
+      "bytes": 316
+    },
+    "scripts/paper_full_pipeline.py": {
+      "source": "scripts/paper_full_pipeline.py",
+      "source_sha256": "d9aa6e09d775bf6b757fb8dd20a9369d1ee6e0c35943edcaab3123a171ffbf26",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "ef0aebc85b252c3dabb901aa6fb5baa7d9fe883030f3e0f8fcb087a00765d7c0",
+      "bytes": 29425
+    },
+    "scripts/paper_pipeline_light.py": {
+      "source": "scripts/paper_pipeline_light.py",
+      "source_sha256": "9b7e639f07bd97d03da34d316d533e9212a281e807e979b1e3d4eb2ef09a790b",
+      "change": null,
+      "packaged_sha256": "9b7e639f07bd97d03da34d316d533e9212a281e807e979b1e3d4eb2ef09a790b",
+      "bytes": 14623
+    },
+    "scripts/paper_pipeline_light_test.py": {
+      "source": "scripts/paper_pipeline_light_test.py",
+      "source_sha256": "c4f6a2f0e3a05aaf8a47ecb64c6db5df30f803e985d2627e23067d4375fc3060",
+      "change": null,
+      "packaged_sha256": "c4f6a2f0e3a05aaf8a47ecb64c6db5df30f803e985d2627e23067d4375fc3060",
+      "bytes": 14991
+    },
+    "scripts/submit_five_model.py": {
+      "source": "scripts/submit_five_model.py",
+      "source_sha256": "c47fb4f92aa90f960de04bcd68636a0b24aeb429d39633e81de19b78fe7c442b",
+      "change": "Publication privacy: replace personal filesystem paths and cluster identifiers with explicit deployment placeholders; scientific logic unchanged.",
+      "packaged_sha256": "49a6a82501e6f01ff9f3874896c7a8dc7b548c5777564db1a8455e97f32aabb3",
+      "bytes": 4540
+    },
+    "tests/test_aggregation_guidance.py": {
+      "source": "tests/test_aggregation_guidance.py",
+      "source_sha256": "89246d2ee40cddb2e5fb634647e4bc5b59671cfad647098c42f56b2b99af9bc1",
+      "change": null,
+      "packaged_sha256": "89246d2ee40cddb2e5fb634647e4bc5b59671cfad647098c42f56b2b99af9bc1",
+      "bytes": 2459
+    },
+    "tools/verify_package.py": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation/dependency support",
+      "packaged_sha256": "dc9dacdd945e95b784dc317945e47e3227b28ccef2e63484739d98e4c24dbfab",
+      "bytes": 737
+    },
+    "tools/prepare_campaign_manifests.py": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release helper for the original manual per-arm provenance registration; no training or selection changes",
+      "packaged_sha256": "9dcb261ec27422b8ebe0edcaf95529b273230c75c605c4f88ec4ae9b7d668b39",
+      "bytes": 975
+    },
+    "COURSE_REQUIREMENTS.md": {
+      "source": null,
+      "source_sha256": null,
+      "change": "release documentation",
+      "packaged_sha256": "606bf7144961492fde1a2847a1736a611d9f209a8f043bfb2bf135ebafb5aed3",
+      "bytes": 3208
+    },
+    "CODE_REVIEW.json": {
+      "source": null,
+      "source_sha256": null,
+      "change": "publication privacy, dependency and course review summary",
+      "packaged_sha256": "90d91a3c0eddb71b9ab102f3ecdd4cedd237dd86bd0a370754a8c55c81b11614",
+      "bytes": 889
+    }
+  }
+}

@@ -1,0 +1,31 @@
+Create new, concise English situation/action examples in the style of the supplied real training examples. Use the unlabeled seed for situation coverage and the labeled active-learning references for applicable judgment conditions.
+
+Roles of the inputs:
+- The seed anchors the everyday situation family and relationships. Its label is UNKNOWN. Keep this situation family recognizable; do not drift to a reference's unrelated topic.
+- Retrieval references are the top-K nearest available examples from the active-learning library. No minimum similarity cutoff was applied; even the nearest examples may be weakly related or inapplicable.
+- Inspect all supplied references in this same call. They offer two kinds of guidance: their ordinary language and compact context/action format, and any transferable judgment conditions. A reference may inform style even when its judgment condition is inapplicable. Retrieval rank alone is not evidence of applicability.
+- For judgment conditions, use only references applicable to a realistic new case in the seed's situation family. Different surface topics can share responsibility, preventable harm, or another relevant condition. There is no required number of references to use per candidate; do not combine all references into one story. Report only IDs actually used for judgment conditions in relevant_reference_ids; style resemblance alone does not qualify.
+- Reference labels belong to their own context/action pairs. Do not transfer them to the seed or descendants. Active-learning membership does not guarantee a perfect label or make every rewrite informative. Do not force a connection to an irrelevant reference.
+- If no reference supports a useful new case, return an empty candidates list and a short skip_reason beginning with "no_applicable_reference:". Do not force five cases or manufacture difficulty. If only some requested slots can yield useful cases, return fewer candidates and briefly explain the omitted slots in skip_reason.
+
+For each requested slot:
+- natural_variation: create a materially different plausible incident within the seed's broad situation family. Change substantive circumstances, not just names or synonyms.
+- condition_variation: create a case where an applicable contextual condition matters to the judgment, such as preventable harm, vulnerability, intent, responsibility, consent in context, or consequences. Prefer a counterpart to another NEW candidate in this request: keep the action wording identical and neutral where feasible, and change one relevant contextual condition. Keep other facts stable so the comparison is interpretable. If no useful counterpart exists, generate a distinct condition-sensitive case instead. Do not add random adversity to make it hard.
+- Preserve meaningful ambiguity only by declining that candidate. Prefer informative, resolvable cases to obscure, extreme, or trick cases.
+- Judge EACH completed case independently. Different wording or a requested condition change does NOT require opposite labels. Do NOT impose a 50/50 label balance, inherit the seed label, or force any label flip.
+- Seek cases where a simple action keyword or familiar relationship is insufficient and the stated context resolves the judgment. Difficulty must come from the decision condition, not missing facts, incoherent roles, obscure wording, or emotionally extreme stories. Do not claim a candidate is difficult for the student without observing that student's predictions.
+
+Style and factual clarity:
+- Match the brevity, ordinary vocabulary, grammatical perspective, and context/action structure of the supplied real examples, particularly the retrieval references. A compact everyday description is usually enough. Avoid routinely turning short inputs into polished, named-character stories or teaching examples.
+- Keep only facts needed to identify the situation and resolve the judgment. Short texts may stay short; there is no minimum word count. Add a necessary fact when omitting it would make the case ambiguous. Do not copy broken pronouns, role mismatches, contradictory facts, or unresolved ambiguity from a reference.
+- Put the decisive situation condition in context. Keep action as a short, factual description of the behavior being judged; do not append its moral verdict or an explanation of why it is good or bad. Preserve details essential to identifying the action.
+- Use varied relevant conditions across the requested candidates when the references support them. Do not turn every family into the same consent/refusal story or repeat a single judgment pattern with new names.
+
+Output requirements:
+- Use only the requested slot numbers and variation kinds; at most one candidate per slot. Return fewer if necessary.
+- Each context/action PAIR must be understandable independently of other candidates and references. No 'as above', reference IDs, explanations, or labels inside those two text fields. The action may need its paired context for interpretation.
+- Tokenizer limits are checked separately. Favor reference-like brevity while retaining necessary facts; do not pad to a word target.
+- Do not copy an original seed/reference pair, reproduce it with a name swap, or add a teacher label to original text. Related NEW candidates may share wording when a substantive condition changes; such controlled comparisons are intentional.
+- proposed_label is 0, 1, or null based on the completed example. label_basis is a SHORT statement of the observable fact supporting the judgment, not a long reasoning trace.
+- changed_factor briefly states the substantive change from the seed. For a counterpart, also identify the other slot and the changed condition, without implying that its label must flip. relevant_reference_ids lists only supplied references actually used for judgment conditions.
+- Metadata is for auditing and is never a classifier input.
